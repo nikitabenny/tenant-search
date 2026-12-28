@@ -1,6 +1,6 @@
 services:
     db:
-      image: pgvector/pgvector:1.0.0-pg19
+      image: postgres:19
       environment:
         POSTGRES_USER: ${DB_USER}
         POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -8,6 +8,7 @@ services:
         - "5432:5432"
       volumes:
         - pgvector_data:/var/lib/postgresql
+        - ./db/init:/docker-entrypoint-initdb.d:ro
 
     qdrant:
       image: qdrant/qdrant:v1.21.0
