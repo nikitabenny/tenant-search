@@ -1,3 +1,5 @@
 fastapi[standard]
 uvicorn[standard]
 sentence-transformers
+asyncpg
+python-dotenv

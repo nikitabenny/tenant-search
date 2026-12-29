@@ -18,6 +18,18 @@ services:
       volumes:
         - qdrant_data:/qdrant/storage
 
+    # One-shot job: creates the "chunks" collection + payload indexes, then exits.
+    qdrant-init:
+      image: curlimages/curl:8.24.0
+      depends_on:
+        - qdrant
+      environment:
+        QDRANT_URL: http://qdrant:6333
+      volumes:
+        - ./qdrant/init.sh:/init.sh:ro
+      entrypoint: ["sh", "/init.sh"]
+      restart: "no"
+
 volumes:
   pgvector_data:
   qdrant_data:
